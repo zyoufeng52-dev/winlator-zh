@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 仅翻译纯显示标签；分辨率、驱动名、字体名、present mode 等技术值保留在默认 arrays.xml 中，避免改变程序读取的值。 -->
+    <string-array name="binding_type_entries">
+        <item>键盘</item>
+        <item>鼠标</item>
+        <item>手柄</item>
+    </string-array>
+    <string-array name="dinput_mapper_type_entries">
+        <item>标准</item>
+        <item>XInput</item>
+    </string-array>
+    <string-array name="midi_channel_entries">
+        <item>Ch1</item>
+        <item>鼓（Ch10）</item>
+    </string-array>
+</resources>

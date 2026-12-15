@@ -1,0 +1,25 @@
+diff --git a/app/src/main/java/com/winlator/core/LocaleHelper.java b/app/src/main/java/com/winlator/core/LocaleHelper.java
+index 014c54c..2bbb2fe 100644
+--- a/app/src/main/java/com/winlator/core/LocaleHelper.java
++++ b/app/src/main/java/com/winlator/core/LocaleHelper.java
+@@ -10,7 +10,7 @@ import androidx.preference.PreferenceManager;
+ import java.util.Locale;
+ 
+ public class LocaleHelper {
+-    private static final String[] supportedLocales = {"en_US", "pt_BR", "ru_RU"};
++    private static final String[] supportedLocales = {"en_US", "pt_BR", "ru_RU", "zh_CN"};
+ 
+     public static int getLocaleIndex(Context context) {
+         Configuration configuration = context.getResources().getConfiguration();
+diff --git a/app/src/main/res/values/arrays.xml b/app/src/main/res/values/arrays.xml
+index b9b92c9..5d37ed5 100644
+--- a/app/src/main/res/values/arrays.xml
++++ b/app/src/main/res/values/arrays.xml
+@@ -147,6 +147,7 @@
+         <item>English</item>
+         <item>Português</item>
+         <item>Русский</item>
++        <item>中文（简体）</item>
+     </string-array>
+     <string-array name="resource_memory_type_entries">
+         <item>@string/auto</item>
