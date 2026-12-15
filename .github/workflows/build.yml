@@ -1,0 +1,65 @@
+name: build-winlator-zh
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 拉取 Winlator 官方源码
+        run: |
+          set -e
+          git lfs install || true
+          PIN=dce5d3f6486ad36981ec0d74e780f99e5a0a4530
+          for repo in brunodev85/winlator-app brunodev85/winlator; do
+            if git clone --recurse-submodules "https://github.com/$repo.git" upstream; then
+              echo "源码仓库：$repo"
+              break
+            fi
+            rm -rf upstream
+          done
+          test -d upstream || { echo "没能拉到 Winlator 源码"; exit 1; }
+          cd upstream
+          git checkout "$PIN" 2>/dev/null && git submodule update --init --recursive || echo "找不到固定提交，使用默认分支最新代码"
+          git log -1 --oneline
+
+      - name: 放入汉化文件
+        run: |
+          D=upstream/app/src/main/res/values-zh-rCN
+          mkdir -p "$D"
+          cp strings.xml arrays.xml "$D/"
+          cd upstream
+          if git apply --check ../optional-locale-patch.diff 2>/dev/null; then
+            git apply ../optional-locale-patch.diff
+            echo "已应用设置页中文选项补丁"
+          else
+            echo "补丁与当前源码对不上，跳过"
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 编译
+        working-directory: upstream
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 找出 APK
+        run: |
+          mkdir -p out
+          find upstream -name "*.apk" -path "*outputs*" -exec cp {} out/ \;
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: winlator-zh-apk
+          path: out/*.apk
